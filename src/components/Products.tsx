@@ -1,67 +1,67 @@
-const products = [
-  {
-    id: "portus",
-    name: "Portus",
-    tagline: "Intent-based trade solver.",
-    description:
-      "Active on major intent protocols like CoW Protocol and UniswapX, Portus finds the optimal execution path and price for users on-chain. Processing over $11 billion in annual trade volume, serving users from 30+ countries with Europe and the US as primary markets.",
-    stats: [
-      { key: "Annual volume", val: "$11B+" },
-      { key: "Positive slippage", val: "$70M+" },
-      { key: "Countries", val: "30+" },
-    ],
-    badges: ["CoW Protocol", "UniswapX"],
-    links: [{ label: "portus.xyz", href: "https://www.portus.xyz" }],
-    accent: "primary" as const,
-  },
-  {
-    id: "furucombo",
-    name: "Furucombo",
-    tagline: "DeFi aggregation platform.",
-    description:
-      "A drag-and-drop DeFi aggregation platform that lets users combine multiple protocol operations into a single transaction — no code required. Pioneered the \"DeFi Lego\" concept, with annual transaction volume exceeding NT$120 billion by 2021.",
-    stats: [
-      { key: "Protocols", val: "80+" },
-      { key: "Chains", val: "10+" },
-    ],
-    badges: ["Aave", "Compound", "Morpho", "Uniswap"],
-    links: [
-      { label: "furucombo.app", href: "https://furucombo.app" },
-      { label: "Docs", href: "https://docs.furucombo.app" },
-    ],
-    accent: "ruby" as const,
-  },
-  {
-    id: "protocolink",
-    name: "Protocolink",
-    tagline: "DeFi developer SDK & API.",
-    description:
-      "Developer-facing infrastructure offering highly composable APIs and SDKs. Integrate multiple DeFi protocol functionalities without writing smart contracts. Supports Ethereum, Arbitrum, Base, Polygon, Optimism and more.",
-    stats: [
-      { key: "Integrations", val: "87+" },
-      { key: "Chains", val: "10+" },
-    ],
-    badges: ["TypeScript", "Go", "Open source"],
-    links: [
-      { label: "protocolink.com", href: "https://protocolink.com" },
-      { label: "Docs", href: "https://docs.protocolink.com" },
-      { label: "GitHub", href: "https://github.com/dinngo" },
-    ],
-    accent: "primary" as const,
-  },
-];
+"use client";
+
+import { useLang } from "@/lib/i18n";
 
 export default function Products() {
+  const { t } = useLang();
+
+  const products = [
+    {
+      id: "portus",
+      name: "Portus",
+      tagline: t.products.portus.tagline,
+      description: t.products.portus.description,
+      stats: [
+        { key: t.products.statAnnualVolume, val: "$11B+" },
+        { key: t.products.statPositiveSlippage, val: "$70M+" },
+        { key: t.products.statCountries, val: "30+" },
+      ],
+      badges: ["CoW Protocol", "UniswapX"],
+      links: [{ label: "portus.xyz", href: "https://www.portus.xyz" }],
+    },
+    {
+      id: "furucombo",
+      name: "Furucombo",
+      tagline: t.products.furucombo.tagline,
+      description: t.products.furucombo.description,
+      stats: [
+        { key: t.products.statProtocols, val: "80+" },
+        { key: t.products.statChains, val: "10+" },
+      ],
+      badges: ["Aave", "Compound", "Morpho", "Uniswap"],
+      links: [
+        { label: "furucombo.app", href: "https://furucombo.app" },
+        { label: t.products.linkDocs, href: "https://docs.furucombo.app" },
+      ],
+    },
+    {
+      id: "protocolink",
+      name: "Protocolink",
+      tagline: t.products.protocolink.tagline,
+      description: t.products.protocolink.description,
+      stats: [
+        { key: t.products.statIntegrations, val: "87+" },
+        { key: t.products.statChains, val: "10+" },
+      ],
+      badges: ["TypeScript", "Go", "Open source"],
+      links: [
+        { label: "protocolink.com", href: "https://protocolink.com" },
+        { label: t.products.linkDocs, href: "https://docs.protocolink.com" },
+        { label: t.products.linkGithub, href: "https://github.com/dinngo" },
+      ],
+    },
+  ];
+
   return (
     <section id="products" className="py-24 md:py-32 bg-canvas-soft">
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-2xl mb-14">
-          <span className="pill-tag mb-4">Products</span>
+          <span className="pill-tag mb-4">{t.products.eyebrow}</span>
           <h2 className="font-display text-[36px] md:text-[44px] leading-[1.1] tracking-tight text-ink">
-            Infrastructure for the next era of DeFi.
+            {t.products.title}
           </h2>
           <p className="mt-4 text-[17px] text-ink-secondary font-light leading-relaxed">
-            Three products covering trade execution, composability, and developer integrations — used by builders and traders across 30+ countries.
+            {t.products.subtitle}
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export default function Products() {
                     <span className="text-[15px] text-ink-mute">— {product.tagline}</span>
                   </div>
 
-                  <p className="mt-5 text-[16px] text-ink-secondary leading-relaxed font-light">
+                  <p className="mt-5 text-[16px] text-ink-secondary font-light leading-relaxed">
                     {product.description}
                   </p>
 
@@ -109,7 +109,7 @@ export default function Products() {
 
                 <div className="bg-canvas-soft rounded-xl p-6 border border-hairline self-start w-full">
                   <div className="text-[11px] uppercase tracking-wider text-ink-mute font-medium mb-4">
-                    By the numbers
+                    {t.products.byNumbers}
                   </div>
                   <dl className="space-y-3">
                     {product.stats.map((s) => (

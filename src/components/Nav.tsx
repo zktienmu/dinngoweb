@@ -3,16 +3,19 @@
 import Link from "next/link";
 import { useState } from "react";
 import ThemeToggle from "./ThemeToggle";
-
-const links = [
-  { href: "/#products", label: "Products" },
-  { href: "/#about", label: "About" },
-  { href: "/#mission", label: "Mission" },
-  { href: "/careers", label: "Careers" },
-];
+import LanguageToggle from "./LanguageToggle";
+import { useLang } from "@/lib/i18n";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const { t } = useLang();
+
+  const links = [
+    { href: "/#products", label: t.nav.products },
+    { href: "/#about", label: t.nav.about },
+    { href: "/#mission", label: t.nav.mission },
+    { href: "/careers", label: t.nav.careers },
+  ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-hairline">
@@ -50,18 +53,17 @@ export default function Nav() {
             rel="noopener noreferrer"
             className="text-[15px] text-ink-secondary hover:text-primary transition-colors"
           >
-            GitHub
+            {t.nav.github}
           </a>
+          <LanguageToggle />
           <ThemeToggle />
-          <a
-            href="mailto:support@dinngo.co"
-            className="btn-primary text-sm"
-          >
-            Contact <span aria-hidden>→</span>
+          <a href="mailto:support@dinngo.co" className="btn-primary text-sm">
+            {t.nav.contact} <span aria-hidden>→</span>
           </a>
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageToggle />
           <ThemeToggle />
           <button
             onClick={() => setOpen(!open)}
@@ -91,10 +93,10 @@ export default function Nav() {
             )
           )}
           <a href="https://github.com/dinngo" target="_blank" rel="noopener noreferrer" className="text-[15px] text-ink-secondary hover:text-primary">
-            GitHub
+            {t.nav.github}
           </a>
           <a href="mailto:support@dinngo.co" className="btn-primary text-sm self-start mt-2">
-            Contact <span aria-hidden>→</span>
+            {t.nav.contact} <span aria-hidden>→</span>
           </a>
         </div>
       )}

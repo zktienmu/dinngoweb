@@ -1,19 +1,10 @@
-const beliefs = [
-  {
-    title: "What we're building",
-    body: "DeFi is moving from “single protocols” to “intent-driven” execution. Users simply express their trading intent, and Solvers handle the rest. Dinngo Labs sits at the heart of this transformation — exploring proprietary liquidity products, agent-native interfaces, and next-generation DeFi infrastructure.",
-  },
-  {
-    title: "Beyond solving",
-    body: "We're not just a Solver company. We're moving from “executing trades for other protocols” to “owning our own liquidity and trading infrastructure,” building next-generation DeFi products that only a team with Solver capabilities could create.",
-  },
-  {
-    title: "Engineering-driven",
-    body: "Every team member is expected to understand the full product picture, participate in strategy discussions, and stay sharp on market dynamics. We value open and transparent communication — good decisions come from thorough information sharing and candid dialogue.",
-  },
-];
+"use client";
+
+import { useLang } from "@/lib/i18n";
 
 export default function Mission() {
+  const { t } = useLang();
+
   return (
     <section id="mission" className="relative py-24 md:py-32 bg-brand-dark-900 text-on-primary overflow-hidden">
       <div
@@ -25,18 +16,18 @@ export default function Mission() {
         }}
       />
       <div className="relative max-w-6xl mx-auto px-6">
-        <span className="pill-tag mb-6 bg-white/10 text-white">Mission</span>
+        <span className="pill-tag mb-6 bg-white/10 text-white">{t.mission.eyebrow}</span>
         <h2 className="font-display text-[36px] md:text-[52px] leading-[1.08] tracking-tight text-white max-w-3xl">
-          Complex financial mechanisms,
+          {t.mission.title1}
           <br />
-          hidden behind simple products.
+          {t.mission.title2}
         </h2>
         <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-white/70 font-light">
-          DeFi has the potential to reshape global financial infrastructure, but for most people it&apos;s still too complex. We hide blockchain&apos;s technical barriers behind the product, so users can focus on what they actually want to do.
+          {t.mission.body}
         </p>
 
         <div className="mt-16 grid md:grid-cols-3 gap-6">
-          {beliefs.map((b) => (
+          {t.mission.beliefs.map((b) => (
             <div
               key={b.title}
               className="rounded-xl p-7 bg-white/5 border border-white/10 backdrop-blur-sm"

@@ -1,53 +1,66 @@
-import Link from "next/link";
+"use client";
 
-const stats = [
-  { label: "Annual volume", val: "$11B+" },
-  { label: "Positive slippage", val: "$70M+" },
-  { label: "Countries", val: "30+" },
-  { label: "Since", val: "2014" },
-];
+import Link from "next/link";
+import { useLang } from "@/lib/i18n";
 
 export default function Hero() {
+  const { t } = useLang();
+  const stats = [
+    { label: t.hero.statVolume, val: "$11B+" },
+    { label: t.hero.statSlippage, val: "$70M+" },
+    { label: t.hero.statCountries, val: "30+" },
+    { label: t.hero.statSince, val: "2014" },
+  ];
+
   return (
     <section className="relative overflow-hidden">
       <div className="gradient-mesh absolute inset-x-0 top-0 h-[640px] -z-10" aria-hidden />
 
       <div className="max-w-6xl mx-auto px-6 pt-32 pb-24 md:pt-40 md:pb-32">
-        <span className="pill-tag mb-6">DeFi Infrastructure · Since 2014</span>
+        <span className="pill-tag mb-6">{t.hero.chip}</span>
 
         <h1 className="font-display text-[44px] md:text-[68px] leading-[1.04] tracking-[-0.022em] text-ink max-w-3xl">
-          Better technology,
+          {t.hero.headline1}
           <br />
-          simpler finance.
+          {t.hero.headline2}
         </h1>
 
         <p className="mt-6 max-w-2xl text-[18px] md:text-[19px] leading-relaxed text-ink-secondary font-light">
-          Dinngo Labs builds the rails that move money faster — from composable
-          strategies to intent-based execution, our products power the next
-          generation of financial infrastructure.
+          {t.hero.body}
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="/#products" className="btn-primary">
-            Explore products <span aria-hidden>→</span>
+            {t.hero.cta1} <span aria-hidden>→</span>
           </a>
           <Link href="/careers" className="btn-secondary">
-            We&apos;re hiring
+            {t.hero.cta2}
           </Link>
         </div>
 
         <div className="mt-20 card-light p-2">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-hairline">
-            {stats.map((s) => (
-              <div key={s.label} className="px-6 py-5">
-                <div className="font-display text-[28px] md:text-[32px] text-ink leading-none font-tabular">
-                  {s.val}
+            {stats.map((s, i) => {
+              const tint = ["var(--stat-1)", "var(--stat-2)", "var(--stat-3)", "var(--stat-4)"][i];
+              return (
+                <div key={s.label} className="px-6 py-5">
+                  <div
+                    className="font-display text-[28px] md:text-[32px] leading-none font-tabular"
+                    style={{ color: tint }}
+                  >
+                    {s.val}
+                  </div>
+                  <div className="mt-2 flex items-center gap-1.5 text-[12px] uppercase tracking-wider text-ink-mute font-medium">
+                    <span
+                      aria-hidden
+                      className="inline-block w-1.5 h-1.5 rounded-full"
+                      style={{ background: tint }}
+                    />
+                    {s.label}
+                  </div>
                 </div>
-                <div className="mt-2 text-[12px] uppercase tracking-wider text-ink-mute font-medium">
-                  {s.label}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

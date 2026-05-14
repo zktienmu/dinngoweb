@@ -2,26 +2,33 @@
 
 @layer base {
   :root {
-    --primary: #533afd;
-    --primary-deep: #4434d4;
-    --primary-press: #2e2b8c;
-    --primary-soft: #665efd;
-    --primary-bg-subdued: #e9e8ff;
-    --primary-bg-subdued-hover: #d9d8fb;
-    --brand-dark-900: #1c1e54;
-    --ink: #0d253d;
-    --ink-secondary: #273951;
-    --ink-mute: #64748d;
-    --ink-mute-2: #61718a;
+    --primary: #1e293b;
+    --primary-deep: #0f172a;
+    --primary-press: #020617;
+    --primary-soft: #475569;
+    --primary-bg-subdued: #e2e8f0;
+    --primary-bg-subdued-hover: #cbd5e1;
+    --brand-dark-900: #0f172a;
+    --ink: #0f172a;
+    --ink-secondary: #1e293b;
+    --ink-mute: #64748b;
+    --ink-mute-2: #94a3b8;
     --on-primary: #ffffff;
     --canvas: #ffffff;
-    --canvas-soft: #f6f9fc;
-    --canvas-cream: #f5e9d4;
-    --hairline: #e3e8ee;
-    --hairline-input: #a8c3de;
-    --ruby: #ea2261;
-    --magenta: #f96bee;
-    --shadow-blue: #003770;
+    --canvas-soft: #f8fafc;
+    --canvas-cream: #f1f5f9;
+    --hairline: #e2e8f0;
+    --hairline-input: #94a3b8;
+    --ruby: #dc2626;
+    --magenta: #ea580c;
+    --shadow-slate: #0f172a;
+
+    /* Editorial multi-accent — finance quadrant: red / green / blue / orange.
+       Used on hero stats so each metric carries its own visual identity. */
+    --stat-1: #dc2626;
+    --stat-2: #16a34a;
+    --stat-3: #2563eb;
+    --stat-4: #ea580c;
 
     --background: var(--canvas);
     --foreground: var(--ink);
@@ -33,21 +40,29 @@
   }
 
   html.dark {
-    --background: #0a0d1f;
-    --foreground: #f1f5fb;
-    --primary: #7a6dff;
-    --primary-deep: #5d4dfd;
-    --primary-press: #4434d4;
-    --primary-soft: #948aff;
-    --primary-bg-subdued: #1b1e4a;
-    --primary-bg-subdued-hover: #262a5e;
-    --ink: #f1f5fb;
-    --ink-secondary: #c8d2e2;
-    --ink-mute: #8a96ad;
-    --ink-mute-2: #6b7790;
-    --canvas: #0f1330;
-    --canvas-soft: #131737;
-    --hairline: #232852;
+    --background: #060a13;
+    --foreground: #e2e8f0;
+    --primary: #e2e8f0;
+    --primary-deep: #f8fafc;
+    --primary-press: #ffffff;
+    --primary-soft: #cbd5e1;
+    --primary-bg-subdued: #1e293b;
+    --primary-bg-subdued-hover: #334155;
+    --ink: #e2e8f0;
+    --ink-secondary: #cbd5e1;
+    --ink-mute: #94a3b8;
+    --ink-mute-2: #64748b;
+    --on-primary: #0f172a;
+    --canvas: #060a13;
+    --canvas-soft: #0f172a;
+    --canvas-cream: #1e293b;
+    --hairline: #1e293b;
+
+    --stat-1: #ef4444;
+    --stat-2: #22c55e;
+    --stat-3: #3b82f6;
+    --stat-4: #f97316;
+
     --muted: var(--ink-mute);
     --border: var(--hairline);
     --card-bg: var(--canvas);
@@ -81,9 +96,20 @@
   --color-dim: var(--dim);
   --color-ruby: var(--ruby);
   --color-magenta: var(--magenta);
-  --font-sans: var(--font-inter), "SF Pro Display", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --color-stat-1: var(--stat-1);
+  --color-stat-2: var(--stat-2);
+  --color-stat-3: var(--stat-3);
+  --color-stat-4: var(--stat-4);
+  --font-sans: var(--font-inter), var(--font-noto-tc), "PingFang TC", "Heiti TC", "Microsoft JhengHei", "SF Pro Display", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
+
+/* CJK characters look anemic at Inter weight 300 — they fall back to the
+   Noto Sans TC glyphs which need more weight to read at display sizes. */
+html[lang^="zh"] body { font-weight: 400; }
+html[lang^="zh"] .font-display { font-weight: 500; letter-spacing: -0.012em; }
+html[lang^="zh"] .font-tabular { font-weight: 500; }
+html[lang^="zh"] .pill-tag { font-weight: 600; letter-spacing: 0.02em; }
 
 body {
   background: var(--background);
@@ -116,31 +142,32 @@ html {
   letter-spacing: -0.02em;
 }
 
-/* Stripe-style gradient mesh — pastel cream → sherbet → lavender → indigo → ruby */
+/* Editorial mesh — calm slate base, four pastel accent washes
+   (peach / sky / mint / cream) that hint at the quadrant palette */
 .gradient-mesh {
   background:
-    radial-gradient(ellipse 60% 80% at 12% 18%, rgba(245, 233, 212, 0.95), transparent 60%),
-    radial-gradient(ellipse 50% 70% at 32% 8%, rgba(249, 192, 142, 0.75), transparent 65%),
-    radial-gradient(ellipse 60% 90% at 58% 22%, rgba(176, 158, 255, 0.78), transparent 60%),
-    radial-gradient(ellipse 60% 80% at 80% 12%, rgba(83, 58, 253, 0.55), transparent 55%),
-    radial-gradient(ellipse 50% 70% at 95% 30%, rgba(249, 107, 238, 0.55), transparent 55%),
-    linear-gradient(180deg, #f5e9d4 0%, #ffffff 100%);
+    radial-gradient(ellipse 60% 80% at 14% 16%, rgba(248, 250, 252, 0.96), transparent 60%),
+    radial-gradient(ellipse 55% 70% at 32% 12%, rgba(254, 215, 170, 0.55), transparent 65%),
+    radial-gradient(ellipse 60% 90% at 60% 22%, rgba(186, 230, 253, 0.50), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 84% 16%, rgba(187, 247, 208, 0.42), transparent 55%),
+    radial-gradient(ellipse 50% 70% at 95% 32%, rgba(254, 202, 202, 0.32), transparent 55%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
 }
 
 html.dark .gradient-mesh {
   background:
-    radial-gradient(ellipse 60% 80% at 12% 18%, rgba(83, 58, 253, 0.35), transparent 60%),
-    radial-gradient(ellipse 60% 90% at 58% 22%, rgba(122, 109, 255, 0.45), transparent 60%),
-    radial-gradient(ellipse 60% 80% at 80% 12%, rgba(234, 34, 97, 0.25), transparent 55%),
-    radial-gradient(ellipse 50% 70% at 95% 30%, rgba(249, 107, 238, 0.22), transparent 55%),
-    linear-gradient(180deg, #0a0d1f 0%, #0a0d1f 100%);
+    radial-gradient(ellipse 60% 80% at 14% 16%, rgba(30, 41, 59, 0.6), transparent 60%),
+    radial-gradient(ellipse 60% 90% at 60% 22%, rgba(59, 130, 246, 0.18), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 84% 16%, rgba(34, 197, 94, 0.14), transparent 55%),
+    radial-gradient(ellipse 50% 70% at 95% 32%, rgba(239, 68, 68, 0.14), transparent 55%),
+    linear-gradient(180deg, #060a13 0%, #060a13 100%);
 }
 
 .card-light {
   background: var(--canvas);
   border: 1px solid var(--hairline);
   border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(13, 37, 61, 0.04), 0 8px 24px rgba(13, 37, 61, 0.04);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
 }
 
 html.dark .card-light {
