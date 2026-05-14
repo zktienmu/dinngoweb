@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Color swatches — Dinngo Labs",
@@ -476,6 +477,10 @@ function SchemePreview({ s }: { s: Scheme }) {
 }
 
 export default function SwatchesPage() {
+  // Internal design tool — gate it out of production so the bundle ships
+  // a 404 instead of the live page. Dev keeps full access.
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <div className="bg-canvas-soft min-h-screen pt-24 pb-20">
       <div className="max-w-7xl mx-auto px-6">
