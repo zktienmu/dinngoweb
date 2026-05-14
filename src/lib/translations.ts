@@ -77,7 +77,6 @@ type Dict = {
     headline2: string;
     body: string;
     seeRoles: string;
-    howWeWork: string;
     valuesTitles: string[];
     valuesDescriptions: string[];
     perksTitle: string;
@@ -218,7 +217,6 @@ export const translations: Record<Lang, Dict> = {
       headline2: "with us.",
       body: "We're an engineering-driven team building DeFi infrastructure from Taipei. Our technical depth spans smart contract development, MEV research, on-chain trade routing, and intent-based architecture design.",
       seeRoles: "See open roles",
-      howWeWork: "How we work",
       valuesTitles: ["Engineering driven", "Open & transparent", "Deep ownership", "DeFi native"],
       valuesDescriptions: [
         "We're an engineering-led team. Everyone is expected to understand the full product picture, participate in strategy discussions, and stay sharp on market dynamics.",
@@ -358,7 +356,6 @@ export const translations: Record<Lang, Dict> = {
       headline2: "DeFi 的未來。",
       body: "我們是一個工程驅動的團隊，在台北打造 DeFi 基礎建設。技術深度涵蓋智慧合約開發、MEV 研究、鏈上交易路由與 intent-based 架構設計。",
       seeRoles: "查看職缺",
-      howWeWork: "我們如何工作",
       valuesTitles: ["工程驅動", "開放透明", "深度自主", "DeFi 原生"],
       valuesDescriptions: [
         "我們是工程主導的團隊。每個人都被期待理解完整的產品輪廓、參與策略討論、保持對市場動態的敏銳。",

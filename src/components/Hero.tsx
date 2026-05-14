@@ -30,9 +30,9 @@ export default function Hero() {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="/#products" className="btn-primary">
+          <Link href="/#products" className="btn-primary">
             {t.hero.cta1} <span aria-hidden>→</span>
-          </a>
+          </Link>
           <Link href="/careers" className="btn-secondary">
             {t.hero.cta2}
           </Link>

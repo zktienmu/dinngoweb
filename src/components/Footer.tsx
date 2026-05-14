@@ -2,26 +2,27 @@
 
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
+import { URLS } from "@/lib/external-urls";
 
 export default function Footer() {
   const { t } = useLang();
 
   const productLinks = [
-    { label: "Portus", href: "https://www.portus.xyz" },
-    { label: "Furucombo", href: "https://furucombo.app" },
-    { label: "Protocolink", href: "https://protocolink.com" },
+    { label: "Portus", href: URLS.portus },
+    { label: "Furucombo", href: URLS.furucombo },
+    { label: "Protocolink", href: URLS.protocolink },
   ];
 
   const companyLinks = [
     { label: t.footer.about, href: "/#about" },
     { label: t.footer.mission, href: "/#mission" },
     { label: t.footer.careers, href: "/careers" },
-    { label: t.footer.contact, href: "mailto:support@dinngo.co" },
+    { label: t.footer.contact, href: URLS.contactEmail },
   ];
 
   const resourceLinks = [
-    { label: t.footer.github, href: "https://github.com/dinngo" },
-    { label: t.footer.docs, href: "https://docs.protocolink.com" },
+    { label: t.footer.github, href: URLS.github },
+    { label: t.footer.docs, href: URLS.protocolinkDocs },
   ];
 
   return (

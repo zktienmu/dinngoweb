@@ -4,10 +4,28 @@ import {
   createContext,
   useContext,
   useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { translations, type Lang } from "./translations";
+
+const STORAGE_KEY = "lang";
+
+const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function readLang(): Lang {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "en" || stored === "zh") return stored;
+    return navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
+  } catch {
+    return "en";
+  }
+}
 
 type Ctx = {
   lang: Lang;
@@ -18,33 +36,26 @@ type Ctx = {
 const LangContext = createContext<Ctx | null>(null);
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  // SSR snapshot is "en"; client snapshot reads localStorage / navigator.
+  // useSyncExternalStore replaces a useEffect+setState pair so we stay
+  // within the react-hooks/set-state-in-effect rule.
+  const lang = useSyncExternalStore<Lang>(
+    subscribe,
+    readLang,
+    () => "en",
+  );
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem("lang") as Lang | null;
-      if (stored === "en" || stored === "zh") {
-        setLangState(stored);
-        document.documentElement.lang = stored === "zh" ? "zh-Hant" : "en";
-        return;
-      }
-      const browser = navigator.language.toLowerCase();
-      const initial: Lang = browser.startsWith("zh") ? "zh" : "en";
-      setLangState(initial);
-      document.documentElement.lang = initial === "zh" ? "zh-Hant" : "en";
-    } catch {
-      // localStorage / navigator unavailable — stay on default English
-    }
-  }, []);
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  }, [lang]);
 
   const setLang = (l: Lang) => {
-    setLangState(l);
     try {
-      localStorage.setItem("lang", l);
-      document.documentElement.lang = l === "zh" ? "zh-Hant" : "en";
+      localStorage.setItem(STORAGE_KEY, l);
     } catch {
-      // ignore
+      // localStorage may be unavailable (privacy mode, quota); skip persistence.
     }
+    listeners.forEach((fn) => fn());
   };
 
   return (

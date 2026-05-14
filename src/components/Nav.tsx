@@ -5,6 +5,7 @@ import { useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 import { useLang } from "@/lib/i18n";
+import { URLS } from "@/lib/external-urls";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -48,7 +49,7 @@ export default function Nav() {
             )
           )}
           <a
-            href="https://github.com/dinngo"
+            href={URLS.github}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[15px] text-ink-secondary hover:text-primary transition-colors"
@@ -57,7 +58,7 @@ export default function Nav() {
           </a>
           <LanguageToggle />
           <ThemeToggle />
-          <a href="mailto:support@dinngo.co" className="btn-primary text-sm">
+          <a href={URLS.contactEmail} className="btn-primary text-sm">
             {t.nav.contact} <span aria-hidden>→</span>
           </a>
         </div>
@@ -92,10 +93,10 @@ export default function Nav() {
               </Link>
             )
           )}
-          <a href="https://github.com/dinngo" target="_blank" rel="noopener noreferrer" className="text-[15px] text-ink-secondary hover:text-primary">
+          <a href={URLS.github} target="_blank" rel="noopener noreferrer" className="text-[15px] text-ink-secondary hover:text-primary">
             {t.nav.github}
           </a>
-          <a href="mailto:support@dinngo.co" className="btn-primary text-sm self-start mt-2">
+          <a href={URLS.contactEmail} className="btn-primary text-sm self-start mt-2">
             {t.nav.contact} <span aria-hidden>→</span>
           </a>
         </div>

@@ -1,34 +1,53 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { useLang } from "@/lib/i18n";
+
+const STORAGE_KEY = "theme";
+
+const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function readDark(): boolean {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "dark") return true;
+    if (stored === "light") return false;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch {
+    return false;
+  }
+}
 
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const { t } = useLang();
+  // SSR snapshot is `false`; client snapshot reads localStorage / system preference.
+  // Matches the inline bootstrap script in src/app/layout.tsx so first paint
+  // matches the eventual hydrated state without a flash.
+  const dark = useSyncExternalStore(subscribe, readDark, () => false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = stored === "dark" || (!stored && prefersDark);
-    setDark(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
-    setMounted(true);
-  }, []);
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
 
   const toggle = () => {
     const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
+    try {
+      localStorage.setItem(STORAGE_KEY, next ? "dark" : "light");
+    } catch {
+      // localStorage unavailable; theme will revert on next visit.
+    }
+    listeners.forEach((fn) => fn());
   };
-
-  if (!mounted) return null;
 
   return (
     <button
       onClick={toggle}
       className="w-8 h-8 inline-flex items-center justify-center rounded-full text-ink-secondary hover:text-primary hover:bg-primary-bg-subdued transition-colors"
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={dark ? t.themeToggle.toLight : t.themeToggle.toDark}
     >
       {dark ? (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">

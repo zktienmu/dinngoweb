@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
-
-const APPLY_URL =
-  "https://portusxyz.notion.site/Portus-is-hiring-1b5b01de1bc4802b9737c411056e77e7";
+import { URLS } from "@/lib/external-urls";
 
 export default function CareersContent() {
   const { t } = useLang();
@@ -81,7 +79,7 @@ export default function CareersContent() {
             {t.careers.openings.map((job) => (
               <a
                 key={job.title}
-                href={APPLY_URL}
+                href={URLS.careersApply}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block px-6 md:px-8 py-6 hover:bg-canvas-soft transition-colors group"
@@ -110,7 +108,7 @@ export default function CareersContent() {
           <p className="mt-10 text-[15px] text-ink-mute">
             {t.careers.noMatch}{" "}
             <a
-              href="mailto:support@dinngo.co"
+              href={URLS.contactEmail}
               className="text-primary hover:text-primary-deep transition-colors"
             >
               support@dinngo.co

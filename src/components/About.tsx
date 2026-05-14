@@ -1,6 +1,7 @@
 "use client";
 
 import { useLang } from "@/lib/i18n";
+import { URLS } from "@/lib/external-urls";
 
 export default function About() {
   const { t } = useLang();
@@ -25,7 +26,7 @@ export default function About() {
               <Fact
                 label={t.about.factOpenSource}
                 value="github.com/dinngo"
-                href="https://github.com/dinngo"
+                href={URLS.github}
               />
             </div>
           </div>

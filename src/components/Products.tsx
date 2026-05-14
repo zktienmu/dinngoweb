@@ -1,6 +1,7 @@
 "use client";
 
 import { useLang } from "@/lib/i18n";
+import { URLS } from "@/lib/external-urls";
 
 export default function Products() {
   const { t } = useLang();
@@ -17,7 +18,7 @@ export default function Products() {
         { key: t.products.statCountries, val: "30+" },
       ],
       badges: ["CoW Protocol", "UniswapX"],
-      links: [{ label: "portus.xyz", href: "https://www.portus.xyz" }],
+      links: [{ label: "portus.xyz", href: URLS.portus }],
     },
     {
       id: "furucombo",
@@ -30,8 +31,8 @@ export default function Products() {
       ],
       badges: ["Aave", "Compound", "Morpho", "Uniswap"],
       links: [
-        { label: "furucombo.app", href: "https://furucombo.app" },
-        { label: t.products.linkDocs, href: "https://docs.furucombo.app" },
+        { label: "furucombo.app", href: URLS.furucombo },
+        { label: t.products.linkDocs, href: URLS.furucomboDocs },
       ],
     },
     {
@@ -45,9 +46,9 @@ export default function Products() {
       ],
       badges: ["TypeScript", "Go", "Open source"],
       links: [
-        { label: "protocolink.com", href: "https://protocolink.com" },
-        { label: t.products.linkDocs, href: "https://docs.protocolink.com" },
-        { label: t.products.linkGithub, href: "https://github.com/dinngo" },
+        { label: "protocolink.com", href: URLS.protocolink },
+        { label: t.products.linkDocs, href: URLS.protocolinkDocs },
+        { label: t.products.linkGithub, href: URLS.github },
       ],
     },
   ];
