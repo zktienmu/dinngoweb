@@ -1,52 +1,53 @@
 import Link from "next/link";
 
+const stats = [
+  { label: "Annual volume", val: "$11B+" },
+  { label: "Positive slippage", val: "$70M+" },
+  { label: "Countries", val: "30+" },
+  { label: "Since", val: "2014" },
+];
+
 export default function Hero() {
   return (
-    <section className="pt-24 pb-16 md:pt-32 md:pb-24">
-      <div className="max-w-5xl mx-auto px-6">
-        <pre className="text-accent glow font-bold text-xs md:text-sm leading-tight mb-10 overflow-x-auto">
-{`
- ____  _                           _          _
-|  _ \\(_)_ __  _ __   __ _  ___   | |    __ _| |__  ___
-| | | | | '_ \\| '_ \\ / _\` |/ _ \\  | |   / _\` | '_ \\/ __|
-| |_| | | | | | | | | (_| | (_) | | |__| (_| | |_) \\__ \\
-|____/|_|_| |_|_| |_|\\__, |\\___/  |_____\\__,_|_.__/|___/
-                      |___/
-`}
-        </pre>
+    <section className="relative overflow-hidden">
+      <div className="gradient-mesh absolute inset-x-0 top-0 h-[640px] -z-10" aria-hidden />
 
-        <div className="text-muted text-sm mb-4">$ cat mission.txt</div>
+      <div className="max-w-6xl mx-auto px-6 pt-32 pb-24 md:pt-40 md:pb-32">
+        <span className="pill-tag mb-6">DeFi Infrastructure · Since 2014</span>
 
-        <div className="border border-border p-6 md:p-8 bg-card-bg card">
-          <p className="text-foreground text-lg leading-relaxed">
-            &gt; Rebuilding finance with better infrastructure.
-          </p>
-          <p className="text-muted leading-relaxed mt-3 text-base">
-            We build the rails that move money faster — from composable
-            strategies to intent-based execution, our products power the next
-            generation of financial infrastructure.
-          </p>
-        </div>
+        <h1 className="font-display text-[44px] md:text-[68px] leading-[1.04] tracking-[-0.022em] text-ink max-w-3xl">
+          Better technology,
+          <br />
+          simpler finance.
+        </h1>
 
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a href="/#products" className="inline-flex items-center px-6 py-2.5 bg-accent text-white text-sm font-bold hover:bg-accent-dim transition-colors">
-            [ EXPLORE PRODUCTS ]
+        <p className="mt-6 max-w-2xl text-[18px] md:text-[19px] leading-relaxed text-ink-secondary font-light">
+          Dinngo Labs builds the rails that move money faster — from composable
+          strategies to intent-based execution, our products power the next
+          generation of financial infrastructure.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="/#products" className="btn-primary">
+            Explore products <span aria-hidden>→</span>
           </a>
-          <Link href="/careers" className="inline-flex items-center px-6 py-2.5 border border-accent text-accent text-sm font-bold hover:bg-accent hover:text-white transition-all">
-            [ WE&apos;RE HIRING ]
+          <Link href="/careers" className="btn-secondary">
+            We&apos;re hiring
           </Link>
         </div>
 
-        <div className="mt-16">
-          <div className="text-muted text-sm mb-3">$ dinngo --stats</div>
-          <div className="border border-border bg-card-bg card overflow-hidden">
-            <div className="px-6 py-4 border-b border-border text-xs text-dim">SYSTEM STATUS</div>
-            <div className="px-6 py-5 space-y-3 font-mono text-base">
-              <div className="flex justify-between"><span className="text-muted">ANNUAL_VOLUME</span><span className="text-accent glow font-bold">$11,000,000,000+</span></div>
-              <div className="flex justify-between"><span className="text-muted">POSITIVE_SLIPPAGE</span><span className="text-accent glow font-bold">$70,000,000+</span></div>
-              <div className="flex justify-between"><span className="text-muted">COUNTRIES_SERVED</span><span className="text-accent glow font-bold">30+</span></div>
-              <div className="flex justify-between"><span className="text-muted">SINCE</span><span className="text-accent glow font-bold">2014</span></div>
-            </div>
+        <div className="mt-20 card-light p-2">
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-hairline">
+            {stats.map((s) => (
+              <div key={s.label} className="px-6 py-5">
+                <div className="font-display text-[28px] md:text-[32px] text-ink leading-none font-tabular">
+                  {s.val}
+                </div>
+                <div className="mt-2 text-[12px] uppercase tracking-wider text-ink-mute font-medium">
+                  {s.label}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,69 +1,99 @@
+const timeline = [
+  {
+    year: "2014",
+    body: "Founder Hsuan-Ting Chu enters the internet industry, building a social payment app in San Francisco.",
+  },
+  {
+    year: "2015",
+    body: "Team expands to the US and begins thinking about a more fundamental problem — how to make asset exchange faster and more efficient.",
+  },
+  {
+    year: "2017",
+    body: "Dinngo Labs brings blockchain into its products, building a hybrid DEX and obtaining a FinCEN MSB license — the world's first DEX to hold one.",
+  },
+  {
+    year: "2020",
+    body: "Launch Furucombo, pioneering the \"DeFi Lego\" concept. Annual transaction volume exceeds NT$120 billion by 2021.",
+  },
+  {
+    year: "Now",
+    body: "Building Protocolink developer SDK and Portus trade solver — evolving from frontend products to the foundational layer of DeFi infrastructure.",
+  },
+];
+
 export default function About() {
   return (
-    <section id="about" className="py-16 md:py-24">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="text-muted text-sm mb-3">$ cat about.md</div>
-
-        <div className="border border-border bg-card-bg card p-6 md:p-8">
-          <pre className="text-foreground whitespace-pre-wrap text-base leading-relaxed">
-{`# About Dinngo Labs
-
-Dinngo Labs' story began with a simple question: why
-can't exchanging assets between two people be
-faster and more intuitive?
-
-Founder Hsuan-Ting Chu entered the internet industry
-in 2014, building a social payment app in San
-Francisco. After expanding to the US in 2015, the
-team began thinking about a more fundamental problem
-— how to make asset exchange faster and more
-efficient.
-
-In 2017, Dinngo Labs brought blockchain into its products,
-building a hybrid DEX and obtaining a FinCEN MSB
-license — the world's first DEX to hold one.
-
-In 2020, we launched Furucombo, pioneering the "DeFi
-Lego" concept. By 2021, annual transaction volume
-exceeded NT$120 billion. Then we went deeper —
-building Protocolink developer SDK and Portus trade
-solver, evolving from frontend products to the
-foundational layer of DeFi infrastructure.
-
-> Every transformation revolves around one belief:
-> better technology makes financial services simpler.`}
-          </pre>
-
-          <div className="mt-8 pt-6 border-t border-border">
-            <div className="text-base text-muted mb-3">## Team</div>
-            <div className="text-base">
-              <span className="text-foreground">Engineering-led team</span>
-            </div>
-            <p className="text-base text-muted mt-2 leading-relaxed">
-              Technical depth spanning smart contract development,
-              MEV research, on-chain trade routing, and intent-based
-              architecture design.
+    <section id="about" className="py-24 md:py-32">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid md:grid-cols-[1fr_1.4fr] gap-12 md:gap-20">
+          <div>
+            <span className="pill-tag mb-4">About</span>
+            <h2 className="font-display text-[36px] md:text-[44px] leading-[1.1] tracking-tight text-ink">
+              A simple question, answered for a decade.
+            </h2>
+            <p className="mt-6 text-[17px] text-ink-secondary font-light leading-relaxed">
+              Why can&apos;t exchanging assets between two people be faster and more intuitive? Every transformation since has revolved around one belief: better technology makes financial services simpler.
             </p>
-          </div>
 
-          <div className="mt-6 pt-6 border-t border-border">
-            <div className="text-base text-muted mb-3">## Location</div>
-            <div className="text-base">
-              <span className="text-foreground">Taipei, Taiwan</span>
+            <div className="mt-10 grid grid-cols-2 gap-6">
+              <Fact label="Team" value="Engineering-led" />
+              <Fact label="Based" value="Taipei, Taiwan" />
+              <Fact label="Founded" value="2014" />
+              <Fact
+                label="Open source"
+                value="github.com/dinngo"
+                href="https://github.com/dinngo"
+              />
             </div>
           </div>
 
-          <div className="mt-6 pt-6 border-t border-border">
-            <div className="text-base text-muted mb-3">## Open Source</div>
-            <p className="text-base text-muted">
-              We build in the open. View our repos at{" "}
-              <a href="https://github.com/dinngo" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-                github.com/dinngo
-              </a>
-            </p>
-          </div>
+          <ol className="relative border-l border-hairline pl-8 space-y-10">
+            {timeline.map((t) => (
+              <li key={t.year} className="relative">
+                <span className="absolute -left-[37px] top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-canvas" />
+                <div className="font-display font-tabular text-[14px] text-primary uppercase tracking-wider">
+                  {t.year}
+                </div>
+                <p className="mt-2 text-[16px] text-ink-secondary leading-relaxed font-light">
+                  {t.body}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
+  );
+}
+
+function Fact({
+  label,
+  value,
+  href,
+}: {
+  label: string;
+  value: string;
+  href?: string;
+}) {
+  return (
+    <div>
+      <div className="text-[11px] uppercase tracking-wider text-ink-mute font-medium">
+        {label}
+      </div>
+      <div className="mt-1 text-[16px] text-ink">
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:text-primary-deep transition-colors"
+          >
+            {value}
+          </a>
+        ) : (
+          value
+        )}
+      </div>
+    </div>
   );
 }

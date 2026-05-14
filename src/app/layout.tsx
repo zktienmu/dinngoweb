@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${geistMono.variable} font-mono antialiased`}>
+      <body className={`${inter.variable} font-sans antialiased`}>
         <Nav />
         <main>{children}</main>
         <Footer />
