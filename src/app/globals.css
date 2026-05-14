@@ -163,6 +163,18 @@ html.dark .gradient-mesh {
     linear-gradient(180deg, #060a13 0%, #060a13 100%);
 }
 
+.gradient-mission {
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 10%, rgba(122, 109, 255, 0.7), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 15% 90%, rgba(249, 107, 238, 0.45), transparent 60%);
+}
+
+.flag-frame {
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.10);
+  display: block;
+}
+
 .card-light {
   background: var(--canvas);
   border: 1px solid var(--hairline);

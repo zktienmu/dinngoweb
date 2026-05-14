@@ -41,20 +41,21 @@ export default function Hero() {
         <div className="mt-20 card-light p-2">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-hairline">
             {stats.map((s, i) => {
-              const tint = ["var(--stat-1)", "var(--stat-2)", "var(--stat-3)", "var(--stat-4)"][i];
+              // Tailwind v4 picks up string-literal class names below, so each
+              // entry must be the full class — no template concatenation.
+              const textClass = ["text-stat-1", "text-stat-2", "text-stat-3", "text-stat-4"][i];
+              const bgClass = ["bg-stat-1", "bg-stat-2", "bg-stat-3", "bg-stat-4"][i];
               return (
                 <div key={s.label} className="px-6 py-5">
                   <div
-                    className="font-display text-[28px] md:text-[32px] leading-none font-tabular"
-                    style={{ color: tint }}
+                    className={`font-display text-[28px] md:text-[32px] leading-none font-tabular ${textClass}`}
                   >
                     {s.val}
                   </div>
                   <div className="mt-2 flex items-center gap-1.5 text-[12px] uppercase tracking-wider text-ink-mute font-medium">
                     <span
                       aria-hidden
-                      className="inline-block w-1.5 h-1.5 rounded-full"
-                      style={{ background: tint }}
+                      className={`inline-block w-1.5 h-1.5 rounded-full ${bgClass}`}
                     />
                     {s.label}
                   </div>

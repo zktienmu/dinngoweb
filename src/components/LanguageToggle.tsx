@@ -4,11 +4,6 @@ import { useLang } from "@/lib/i18n";
 
 const FLAG_W = 22;
 const FLAG_H = 14;
-const flagFrame: React.CSSProperties = {
-  borderRadius: 2,
-  boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.10)",
-  display: "block",
-};
 
 function FlagROC() {
   // 中華民國國旗 — 12-ray white sun on blue canton, red field
@@ -19,7 +14,7 @@ function FlagROC() {
       viewBox="0 0 30 20"
       aria-hidden
       role="img"
-      style={flagFrame}
+      className="flag-frame"
     >
       <rect width="30" height="20" fill="#fe0000" />
       <rect width="15" height="10" fill="#000095" />
@@ -48,7 +43,7 @@ function FlagUK() {
       viewBox="0 0 30 20"
       aria-hidden
       role="img"
-      style={flagFrame}
+      className="flag-frame"
     >
       <clipPath id="uk-clip">
         <rect width="30" height="20" />

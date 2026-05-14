@@ -37,9 +37,18 @@ const nextConfig: NextConfig = {
               // src/app/layout.tsx. If that script changes, recompute via:
               //   node -e 'console.log(require("crypto").createHash("sha256").update(SCRIPT).digest("base64"))'
               "script-src 'self' 'sha256-CvmoRLHabajDojG0FPXF9teP4Eaeg9qNCcNYdNkdKJk='",
-              // Inline styles remain necessary for radial-gradient mesh
-              // backgrounds rendered via style={{...}} on hero/mission sections.
-              "style-src 'self' 'unsafe-inline'",
+              // No inline styles in our components or in the prerendered
+              // /, /_not-found, /careers HTML. Hero stat tints use Tailwind
+              // utilities (text-stat-N / bg-stat-N); Mission gradient uses
+              // .gradient-mission; flag SVGs use .flag-frame; src/app/global-error.tsx
+              // overrides Next's built-in inline-styled fallback for root errors.
+              //
+              // The remaining built-in fallback (_global-error.html) is only
+              // served if global-error.tsx itself crashes — a triple fault.
+              // In that rare case its inline styles will be blocked and the
+              // page renders unstyled but readable. We accept that trade-off
+              // to keep the policy strict for every normal request.
+              "style-src 'self'",
               "img-src 'self' data:",
               // next/font self-hosts Google fonts at build time; no runtime
               // request to fonts.gstatic.com.
