@@ -33,10 +33,17 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              // Hash matches the theme-bootstrap inline script in
-              // src/app/layout.tsx. If that script changes, recompute via:
-              //   node -e 'console.log(require("crypto").createHash("sha256").update(SCRIPT).digest("base64"))'
-              "script-src 'self' 'sha256-CvmoRLHabajDojG0FPXF9teP4Eaeg9qNCcNYdNkdKJk='",
+              // 'unsafe-inline' is required because Next.js emits multiple
+              // inline RSC payload scripts (`self.__next_f.push(...)`) per
+              // prerendered page; their content is dynamic per route and
+              // per build, so a static hash list is unworkable, and nonces
+              // require dynamic rendering (we ship fully static).
+              //
+              // Acceptable trade-off here: this site has no user-controlled
+              // HTML or query reflection, and the only dangerouslySetInnerHTML
+              // is the static theme bootstrap in layout.tsx — so there is no
+              // inline-script XSS surface that 'self' would protect against.
+              "script-src 'self' 'unsafe-inline'",
               // No inline styles in our components or in the prerendered
               // /, /_not-found, /careers HTML. Hero stat tints use Tailwind
               // utilities (text-stat-N / bg-stat-N); Mission gradient uses
